@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2-Day Practical AutoCAD &amp; SolidWorks Workshop | NISHLAB CREATIONS</title>
+<meta name="description" content="Live online 2-day practical workshop on AutoCAD and SolidWorks for engineering students. 19–20 December 2026. Fee ₹750. By NISHLAB CREATIONS, Mumbai.">
+<link rel="icon" href="/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e1114;--panel:#151a1f;--panel2:#1a2027;--line:#2a323b;--text:#ece8e1;--muted:#98a3af;
+  --steel:#9fb3c8;--hot:#ff6a1a;--on-hot:#140800;--good:#5fd39a;--bad:#ff7b72;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/56px 56px;opacity:.16;
+  -webkit-mask-image:radial-gradient(ellipse 90% 60% at 70% 0%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse 90% 60% at 70% 0%,#000 0%,transparent 70%)}
+a{color:var(--steel)}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto;position:relative}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(38px,6.4vw,72px);font-weight:800}
+h1 em{font-style:normal;color:var(--hot)}
+h2{font-size:clamp(28px,4vw,42px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;border:0;background:var(--hot);color:var(--on-hot);font:600 16px var(--body);text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--steel);outline-offset:3px}
+.btn.line{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn[disabled]{opacity:.55;cursor:wait}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(14,17,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--text);text-decoration:none;font:800 18px var(--display);letter-spacing:.02em}
+.brand img{width:34px;height:34px;border-radius:8px;object-fit:cover}
+.brand small{display:block;font:500 11px var(--mono);letter-spacing:.14em;color:var(--muted)}
+/* hero */
+.hero{padding:72px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+.hero .lead{margin-top:22px;font-size:19px;color:#cfd6dd;max-width:34em}
+.hero .acts{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:6px 14px;margin-bottom:22px;background:var(--panel)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--good);display:block}
+.facts{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:8px 24px}
+.facts div{display:flex;justify-content:space-between;gap:18px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.facts div:last-child{border:0}
+.facts dt{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.facts dd{margin:0;text-align:right;font-weight:600}
+.facts .fee{font:800 40px var(--display);color:var(--hot);line-height:1}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.sec-h{max-width:30em;margin-bottom:36px}
+.sec-h .mono{display:block;margin-bottom:12px}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
+.card h3{margin-bottom:10px}
+.card p,.card li{color:#c3cbd3}
+.card ul{margin:14px 0 0;padding:0;list-style:none}
+.card li{padding:9px 0 9px 22px;border-top:1px solid var(--line);position:relative}
+.card li::before{content:"";position:absolute;left:0;top:19px;width:8px;height:8px;border-radius:2px;background:var(--hot)}
+.num{font:500 13px var(--mono);color:var(--hot);letter-spacing:.1em;margin-bottom:14px;display:block}
+.steps{counter-reset:s}
+.steps .card{position:relative}
+/* form */
+.reg{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
+.reg .side p{margin-top:14px;color:#c3cbd3}
+.price{margin-top:26px;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:22px}
+.price b{display:block;font:800 46px var(--display);color:var(--hot);line-height:1}
+.price span{color:var(--muted);font-size:15px}
+form{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:18px}
+label{display:block;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+label small{text-transform:none;letter-spacing:0;font-family:var(--body);font-size:13px;color:var(--muted)}
+input,select{width:100%;min-height:48px;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:0 14px;font:400 16px var(--body)}
+input::placeholder{color:#5f6a75}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--bad)}
+.err{color:var(--bad);font-size:14px;margin-top:6px;min-height:0}
+.check{display:flex;gap:12px;align-items:flex-start;margin:6px 0 20px}
+#e-consent:empty{display:none}
+#e-consent{margin:-10px 0 16px 34px}
+.check input{width:22px;height:22px;min-height:0;margin-top:3px;flex:none;accent-color:var(--hot)}
+.check span{font-size:15px;color:#c3cbd3}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.state{margin-top:18px;border-radius:12px;padding:16px;font-size:15px}
+.state.ok{background:rgba(95,211,154,.08);border:1px solid rgba(95,211,154,.4)}
+.state.bad{background:rgba(255,123,114,.08);border:1px solid rgba(255,123,114,.4)}
+details{border-top:1px solid var(--line);padding:18px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font:700 19px var(--display);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--hot);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin-top:12px;color:#c3cbd3;max-width:44em}
+footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+footer a{color:var(--steel)}
+.sticky{display:none}
+@media(max-width:860px){
+  .hero{padding:44px 0 36px}
+  .hero .wrap,.reg{grid-template-columns:1fr}
+  .g2,.g3,.row2{grid-template-columns:1fr}
+  section{padding:52px 0}
+  .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;gap:14px;align-items:center;justify-content:space-between;background:rgba(14,17,20,.95);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
+  .sticky b{font:800 22px var(--display);color:var(--hot)}
+  .sticky small{display:block;color:var(--muted);font-size:12px}
+  body{padding-bottom:84px}
+  .nav .btn{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo.jpg" alt="" width="34" height="34"><span>NISHLAB CREATIONS<small>CAD / CAE TRAINING</small></span></a>
+    <a class="btn" href="#register">Register · ₹750</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="border:0">
+  <div class="wrap">
+    <div>
+      <span class="pill mono"><i></i> Live online · 19–20 Dec 2026</span>
+      <h1>Draw it. Model it. <em>Document it.</em></h1>
+      <p class="lead">A 2-day practical workshop on AutoCAD and SolidWorks for engineering students. You work on real drawings and 3D parts yourself, from the first line to the final drawing sheet.</p>
+      <div class="acts">
+        <a class="btn" href="#register">Reserve my seat · ₹750</a>
+        <a class="btn line" href="#learn">See what you will do</a>
+      </div>
+    </div>
+    <dl class="facts" aria-label="Workshop details">
+      <div><dt>Dates</dt><dd>Sat 19 &amp; Sun 20 December 2026</dd></div>
+      <div><dt>Duration</dt><dd>12 hours · 6 hours each day</dd></div>
+      <div><dt>Mode</dt><dd>Live online</dd></div>
+      <div id="timing-row" hidden><dt>Timings</dt><dd id="timing-val"></dd></div>
+      <div><dt>Fee</dt><dd class="fee">₹750</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="learn">
+  <div class="wrap">
+    <div class="sec-h"><span class="mono">What you will do</span><h2>Two software, one working flow</h2></div>
+    <div class="grid g2">
+      <article class="card"><span class="num">AUTOCAD</span><h3>2D drafting and 3D</h3>
+        <p>Start with clean 2D drafting, then move into 3D inside AutoCAD, the way drawings are produced in industry offices.</p>
+        <ul><li>2D drafting commands and drawing setup</li><li>Dimensions, annotation and layouts</li><li>3D modelling in AutoCAD</li></ul></article>
+      <article class="card"><span class="num">SOLIDWORKS</span><h3>Part modelling to animation</h3>
+        <p>Build parts from sketches, put them together, and finish with drawings and a short animation of your design.</p>
+        <ul><li>Part modelling from sketch to solid</li><li>Assemblies, weldments and drawings</li><li>Animation of your assembly</li></ul></article>
+    </div>
+    <p class="note" style="margin-top:20px">Hands-on throughout: you follow along on your own laptop, with the software installed (details are shared after registration).</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-h"><span class="mono">Who it is for</span><h2>Built for engineering students</h2></div>
+    <div class="grid g3">
+      <div class="card"><h3>Mechanical and allied branches</h3><p>If your branch draws or designs parts, this gives you a working start in both tools.</p></div>
+      <div class="card"><h3>Civil and diploma students</h3><p>Learn AutoCAD drafting properly and see how 3D modelling fits next to it.</p></div>
+      <div class="card"><h3>Beginners welcome</h3><p>No earlier CAD experience is needed. If you have some, you will still add to it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-h"><span class="mono">Certificate</span><h2>A certificate you earn</h2></div>
+    <div class="grid g2">
+      <div class="card"><h3>How you qualify</h3>
+        <ul><li>Attend at least 80% of the 12 workshop hours</li><li>Submit the practical project</li><li>Project approved by your trainer</li></ul></div>
+      <div class="card"><h3>What the certificate is</h3>
+        <p>A NISHLAB CREATIONS workshop completion certificate, emailed to you as a PDF after the checks above. It records the workshop you completed. It is not a job or placement promise.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="register">
+  <div class="wrap reg">
+    <div class="side">
+      <span class="mono">Register</span>
+      <h2 style="margin-top:12px">Reserve your seat</h2>
+      <p>Fill in your details, then pay ₹750 securely. Your seat is confirmed only after the payment is verified.</p>
+      <div class="price"><b>₹750</b><span>per student · one payment · 12 hours live</span></div>
+      <p class="note">Never share your UPI PIN, card PIN, CVV, OTP or password with anyone. NISHLAB will never ask for them.</p>
+    </div>
+    <form id="f" novalidate>
+      <div class="field"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required><div class="err" id="e-name" role="alert"></div></div>
+      <div class="row2">
+        <div class="field"><label for="phone">Mobile number <small>(with country code)</small></label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" required><div class="err" id="e-phone" role="alert"></div></div>
+        <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" required><div class="err" id="e-email" role="alert"></div></div>
+      </div>
+      <div class="field"><label for="college">College / institution</label><input id="college" name="college" autocomplete="organization" required><div class="err" id="e-college" role="alert"></div></div>
+      <div class="row2">
+        <div class="field"><label for="branch">Engineering branch</label>
+          <select id="branch" name="branch" required><option value="">Choose</option><option>Mechanical</option><option>Civil</option><option>Automobile</option><option>Production</option><option>Electrical</option><option>Computer / IT</option><option>Other</option></select><div class="err" id="e-branch" role="alert"></div></div>
+        <div class="field"><label for="year">Current year <small>or graduation year</small></label>
+          <select id="year" name="year" required><option value="">Choose</option><option>1st year</option><option>2nd year</option><option>3rd year</option><option>Final year</option><option>Graduated</option></select><div class="err" id="e-year" role="alert"></div></div>
+      </div>
+      <div class="field"><label for="exp">Earlier CAD experience <small>(optional)</small></label>
+        <select id="exp" name="exp"><option value="">Select if any</option><option>None, complete beginner</option><option>Some AutoCAD</option><option>Some SolidWorks</option><option>Both</option></select></div>
+      <input class="hp" type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="check" for="consent" style="text-transform:none;letter-spacing:0;font-family:var(--body);margin:6px 0 18px">
+        <input id="consent" name="consent" type="checkbox" required>
+        <span>I agree that NISHLAB CREATIONS may contact me about this workshop by call, WhatsApp and email, and I have read the <a href="#privacy">privacy note</a>.</span>
+      </label>
+      <div class="err" id="e-consent" role="alert"></div>
+      <button class="btn" id="go" type="submit" style="width:100%">Continue to pay ₹750</button>
+      <p class="note" id="paynote">You will be taken to PayU's secure page to pay by UPI, card or net banking.</p>
+      <div id="state" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:820px">
+    <div class="sec-h"><span class="mono">Questions</span><h2>Before you register</h2></div>
+    <details><summary>Do I need to install software?</summary><p>Yes, you follow along on your own laptop with AutoCAD and SolidWorks installed. After you register we share the details, so you can be ready before the first session.</p></details>
+    <details><summary>When is my seat confirmed?</summary><p>Only after your payment is verified. You receive your enrollment confirmation and joining details by email once that is done.</p></details>
+    <details><summary>Will I get recordings?</summary><p>Ask your counsellor on WhatsApp after you register. We will tell you what is available for this workshop.</p></details>
+    <details><summary>Who do I contact for help?</summary><p>Message us on WhatsApp at <a href="https://wa.me/919326427617">+91 93264 27617</a> or email <a href="mailto:nishad@nishlabcreations.com">nishad@nishlabcreations.com</a>.</p></details>
+    <details id="privacy"><summary>Privacy note</summary><p>We collect your name, mobile number, email, college, branch and year only to run this workshop: to contact you, confirm your seat, take attendance and issue your certificate. We do not sell your details. Payments are handled by PayU; we never see your card or UPI PIN details. Ask us on WhatsApp or email if you want your details removed.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--text)">NISHLAB CREATIONS</b><br>C.G.S. Colony, Sector 7, Antop Hill, Mumbai 400037</div>
+    <div><a href="https://nishlabcreations.online">nishlabcreations.online</a><br><a href="tel:+918424099617">+91 84240 99617</a> · <a href="mailto:nishad@nishlabcreations.com">nishad@nishlabcreations.com</a></div>
+  </div>
+</footer>
+
+<div class="sticky"><div><b>₹750</b><small>19–20 Dec · live online</small></div><a class="btn" href="#register">Register</a></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script>if(!(window.firebase&&firebase.firestore)){["app","firestore"].forEach(function(n){document.write('<script src="https://cdn.jsdelivr.net/npm/firebase@10.7.1/firebase-'+n+'-compat.js"><\/script>')})}</script>
+<script>
+(function () {
+  "use strict";
+  /* ---- settings ---- */
+  var CFG = {
+    FEE: 750,
+    POLICY_VERSION: "privacy-2026-12-v1",
+    TIMINGS: "",            /* e.g. "10:00 AM – 4:00 PM IST". Left empty: the row stays hidden until the real timings are set. */
+    PAY_URL: "",            /* Apps Script web app that creates the PayU order. Empty = payments not switched on yet. */
+    WHATSAPP: "919326427617",
+    firebase: { apiKey: "AIzaSyANtAy5s9-IfcUzg1YnZZ4-xVtfpwpXCHw", authDomain: "nishlab-lms.firebaseapp.com", projectId: "nishlab-lms", appId: "1:736583316168:web:a3ed7df97e51ae0122ebfd" }
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  if (CFG.TIMINGS) { $("timing-val").textContent = CFG.TIMINGS; $("timing-row").hidden = false; }
+  if (!CFG.PAY_URL) $("paynote").textContent = "After you register, a NISHLAB counsellor will message you the secure payment link on WhatsApp.";
+  if (!CFG.PAY_URL) $("go").textContent = "Register my seat";
+
+  /* ---- campaign tracking (SOP 4): captured automatically ---- */
+  var q = new URLSearchParams(location.search);
+  var track = {
+    utmSource: (q.get("utm_source") || "").slice(0, 80), utmMedium: (q.get("utm_medium") || "").slice(0, 80),
+    utmCampaign: (q.get("utm_campaign") || "").slice(0, 80), utmContent: (q.get("utm_content") || "").slice(0, 80),
+    pageUrl: (location.origin + location.pathname).slice(0, 200)
+  };
+
+  var db = null;
+  try { firebase.initializeApp(CFG.firebase); db = firebase.firestore(); } catch (e) {}
+
+  function digits(p) {
+    var d = String(p || "").replace(/\D/g, "");
+    if (d.length === 11 && d[0] === "0") d = "91" + d.slice(1);
+    if (d.length === 10) d = "91" + d;
+    return d.length >= 11 && d.length <= 15 ? d : "";
+  }
+  function setErr(id, msg) { var el = $("e-" + id), inp = $(id); el.textContent = msg || ""; if (inp) inp.setAttribute("aria-invalid", msg ? "true" : "false"); return !msg; }
+  function validate() {
+    var ok = true, v = function (id) { return $(id).value.trim(); };
+    ok = setErr("name", v("name").length < 2 ? "Enter your full name." : "") && ok;
+    ok = setErr("phone", digits(v("phone")) ? "" : "Enter a valid mobile number with country code.") && ok;
+    ok = setErr("email", /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("email")) ? "" : "Enter a valid email address.") && ok;
+    ok = setErr("college", v("college").length < 2 ? "Enter your college or institution." : "") && ok;
+    ok = setErr("branch", v("branch") ? "" : "Choose your branch.") && ok;
+    ok = setErr("year", v("year") ? "" : "Choose your year.") && ok;
+    ok = setErr("consent", $("consent").checked ? "" : "Please tick to continue.") && ok;
+    return ok;
+  }
+  function show(kind, html) { var s = $("state"); s.className = "state " + kind; s.innerHTML = html; }
+  function waLink(text) { return "https://wa.me/" + CFG.WHATSAPP + "?text=" + encodeURIComponent(text); }
+
+  function startPay(id, name, email) {
+    return fetch(CFG.PAY_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "workshop_order", phone: id, name: name, email: email, utm: track }) })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (!res || !res.ok || !res.payu) throw new Error((res && res.error) || "Payment could not be started.");
+        var f = document.createElement("form"); f.method = "POST"; f.action = res.payu.action; f.style.display = "none";
+        Object.keys(res.payu.fields).forEach(function (k) { var i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = res.payu.fields[k]; f.appendChild(i); });
+        document.body.appendChild(f); f.submit();
+      });
+  }
+
+  $("f").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if ($("website").value) return;                       /* honeypot: bots fill it */
+    if (!validate()) { var bad = document.querySelector('[aria-invalid="true"]'); if (bad) bad.focus(); return; }
+    var btn = $("go"), label = btn.textContent; btn.disabled = true; btn.textContent = "Saving…";
+    var id = digits($("phone").value), name = $("name").value.trim(), email = $("email").value.trim();
+    var doc = Object.assign({
+      name: name.slice(0, 80), phone: id, email: email.slice(0, 120), college: $("college").value.trim().slice(0, 120), branch: $("branch").value, year: $("year").value, exp: $("exp").value,
+      consent: true, consentVersion: CFG.POLICY_VERSION, consentAt: new Date().toISOString(), synced: false, createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    }, track);
+    var save = db ? db.collection("workshopLeads").doc(id).set(doc).then(function () { return "new"; }, function (err) {
+      /* the number already registered: the rules refuse an overwrite. Treat it as a returning visitor. */
+      if (err && err.code === "permission-denied") return "again";
+      throw err;
+    }) : Promise.reject(new Error("offline"));
+    save.then(function (kind) {
+      if (CFG.PAY_URL) { btn.textContent = "Opening PayU…"; return startPay(id, name, email); }
+      show("ok", "<b>You are registered" + (kind === "again" ? " (we already had your number)" : "") + ".</b> A NISHLAB counsellor will message you on WhatsApp with the secure payment link. Your seat is confirmed only after the payment is verified.<br><br><a class=\"btn line\" href=\"" + waLink("Hi, I registered for the 2-Day AutoCAD & SolidWorks Workshop. My name is " + name + ".") + "\">Message us on WhatsApp</a>");
+      btn.textContent = "Registered"; $("f").reset();
+    }).catch(function (err) {
+      btn.disabled = false; btn.textContent = label;
+      if (CFG.PAY_URL && err && err.message && err.message !== "offline" && !/Failed to fetch|NetworkError|Load failed/i.test(err.message)) { show("bad", "Your details are saved, but payment could not be started: " + err.message.replace(/[<>&]/g, "") + " Please try again in a minute, or message us on WhatsApp."); return; }
+      show("bad", "We could not save your details just now. Please try again, or message us on WhatsApp and we will register you: <a href=\"" + waLink("Hi, I want to register for the 2-Day AutoCAD & SolidWorks Workshop. Name: " + name + ", college: " + $("college").value.trim()) + "\">open WhatsApp</a>.");
+    });
+  });
+})();
+</script>
+</body>
+</html>
