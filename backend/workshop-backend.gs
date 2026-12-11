@@ -106,16 +106,16 @@ function payuReturn_(e) {
       try {
         MailApp.sendEmail({ to: r[4], name: W.FROM_NAME, replyTo: W.REPLY_TO, subject: 'Payment received: NISHLAB 2-Day AutoCAD & SolidWorks Workshop',
           body: 'Hi ' + String(r[2]).split(' ')[0] + ',\n\nWe have received your payment of Rs ' + W.FEE + ' for the NISHLAB CREATIONS 2-Day Practical AutoCAD & SolidWorks Workshop (19-20 December 2026, live online).\n\nReference: ' + txnid + '\nPayU ID: ' + v.payuId +
-            '\n\nYour seat is confirmed once we finish verifying the payment. Joining details and the schedule will follow on email and WhatsApp.\n\nNISHLAB CREATIONS\nC.G.S. Colony, Sector 7, Antop Hill, Mumbai 400037\n+91 84240 99617 | nishad@nishlabcreations.com' });
+            '\n\nPayU has confirmed your payment, so your seat is booked. Joining details and the schedule will follow on email and WhatsApp.\n\nNISHLAB CREATIONS\nC.G.S. Colony, Sector 7, Antop Hill, Mumbai 400037\n+91 84240 99617 | nishad@nishlabcreations.com' });
       } catch (m) {}
     }
-    return ok || mismatch || v.status === 'pending' ? page_('', '', true, txnid) : page_('', '', false, txnid);
+    return ok ? page_('', '', true, txnid, 'paid') : (mismatch || v.status === 'pending' ? page_('', '', true, txnid, 'check') : page_('', '', false, txnid));
   } finally { lock.releaseLock(); }
 }
 
 /** The student's browser is inside Apps Script's frame, so send the top window to the site's own pages. */
-function page_(title, msg, ok, ref) {
-  var dest = ref ? (ok ? W.SITE + '/thanks?ref=' + encodeURIComponent(ref) : W.SITE + '/failed?ref=' + encodeURIComponent(ref)) : '';
+function page_(title, msg, ok, ref, st) {
+  var dest = ref ? (ok ? W.SITE + '/thanks?ref=' + encodeURIComponent(ref) + '&s=' + (st || 'check') : W.SITE + '/failed?ref=' + encodeURIComponent(ref)) : '';
   var html = '<!DOCTYPE html><html><head><meta charset="utf-8"><base target="_top"></head><body style="font-family:Arial;padding:24px">' +
     (dest ? '<p>Please wait…</p><script>window.top.location.href=' + JSON.stringify(dest) + ';</script><noscript><a href="' + dest + '">Continue</a></noscript>' : '<h2>' + title + '</h2><p>' + msg + '</p><p><a href="' + W.SITE + '">Back to the workshop page</a></p>') + '</body></html>';
   return HtmlService.createHtmlOutput(html).setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);

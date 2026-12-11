@@ -124,12 +124,13 @@ footer a{color:var(--steel)}
 <body>
 <main class="wrap"><div class="box">
 <span class="mono">NISHLAB CREATIONS</span>
-<h1>Payment received. Thank you!</h1><p>We have received your payment and are verifying it. Once it is verified, your enrollment confirmation and joining details reach you by email. Your seat is confirmed only after that verification.</p>
+<h1 id="h">Payment received. Thank you!</h1><p id="msg">We have received your payment and are checking it with PayU. Your seat is confirmed as soon as PayU confirms it, and we will email you. If you do not hear from us within a few hours, message us on WhatsApp with the reference below.</p>
 <p class="mono" id="ref" hidden></p>
 <div class="acts"><a class="btn" href="https://wa.me/919326427617">Message us on WhatsApp</a><a class="btn line" href="/">Back to the workshop page</a></div>
 </div></main>
 <script>
-var r=new URLSearchParams(location.search).get("ref");
+var q=new URLSearchParams(location.search),r=q.get("ref");
+if(q.get("s")==="paid"){document.getElementById("h").textContent="Payment confirmed. Your seat is booked!";document.getElementById("msg").textContent="PayU has confirmed your payment of \u20b9750. Your seat in the 2-Day AutoCAD & SolidWorks Workshop (19\u201320 Dec 2026) is confirmed. A receipt is on its way to your email, and joining details will follow on email and WhatsApp.";}
 if(r){var el=document.getElementById("ref");if(el){el.textContent="Reference: "+r.replace(/[^A-Za-z0-9_\-\/]/g,"").slice(0,40);el.hidden=false;}}
 </script>
 </body>
