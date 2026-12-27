@@ -3,10 +3,19 @@
 (function(){
 "use strict";
 var stage=document.getElementById("stage"),host=stage&&stage.closest(".hero3d");
-if(!host||!window.THREE)return;
+if(!host)return;
 var POSE={shock:{fit:1.28,tilt:-.42,wide:-1.02,tall:.98,yaw:.55,swing:.55,pitch:.3},engine:{fit:1.12,wfit:.8,tilt:0,wide:0,tall:0,yaw:.6,swing:.75,pitch:.42}}[stage.dataset.model],tilt=0;
-var R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"low-power"})}catch(e){return}
-var still=matchMedia("(prefers-reduced-motion:reduce)").matches,cv=R.domElement;
+var still=matchMedia("(prefers-reduced-motion:reduce)").matches,R;
+/* 3D switched off in this browser: show the same model as a transparent looping video, or a picture where that cannot play */
+function flat(){
+  var base="/scene/"+stage.dataset.model,v=document.createElement("video"),img=function(){v.remove();var i=new Image();i.alt="";i.src=base+".webp";i.className="flat";stage.appendChild(i)};
+  if(still||!v.canPlayType('video/webm; codecs="vp9"')||/^((?!chrome|android).)*safari/i.test(navigator.userAgent))return img();
+  v.muted=v.loop=v.autoplay=v.playsInline=true;v.setAttribute("muted","");v.className="flat";v.onerror=img;v.src=base+".webm";stage.appendChild(v);
+  var p=v.play();if(p)p.catch(function(){});
+}
+if(!window.THREE)return flat();
+try{R=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"low-power"})}catch(e){return flat()}
+var cv=R.domElement;
 cv.className="scene";cv.setAttribute("aria-hidden","true");host.insertBefore(cv,host.firstChild);
 R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.localClippingEnabled=true;
 var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(26,1,.1,100),spin=new THREE.Group(),lean=new THREE.Group();
@@ -54,7 +63,7 @@ function draw(){
   var c=t%19,f=still?1:c<1.2?0:c<5.2?ease((c-1.2)/4):c<14?1:1-ease((c-14)/3.4),x=cx-half+f*2*half;   /* drawing > solid > drawing */
   cutSolid.constant=x;cutLine.constant=-x;
   if(still||f>=1){cutLine.constant=-1e3}
-  lean.rotation.set(POSE.pitch,0,-tilt);spin.rotation.y=POSE.yaw+Math.sin(t*.28)*POSE.swing+mx*.15;
+  lean.rotation.set(POSE.pitch,0,-tilt);spin.rotation.y=POSE.yaw+Math.sin(t*Math.PI*2/19)*POSE.swing+mx*.15;
   R.render(S,C);
 }
 function loop(now){
@@ -69,6 +78,6 @@ fetch("/scene/"+stage.dataset.model+".mesh").then(function(r){if(!r.ok)throw 0;r
   var seen=true;new IntersectionObserver(function(e){seen=e[0].isIntersecting;go(seen)}).observe(host);
   document.addEventListener("visibilitychange",function(){go(seen)});
   last=performance.now();requestAnimationFrame(loop);
-}).catch(function(){cv.remove()});
-window.__bg={at:function(x){on=false;t=x;draw()}};
+}).catch(function(){cv.remove();flat()});
+window.__bg={at:function(x){on=false;t=x;draw();return cv}};
 })();
