@@ -56,7 +56,7 @@ function size(){
   R.setPixelRatio(Math.min(devicePixelRatio||1,1.75));R.setSize(W,H,false);C.aspect=W/H;C.updateProjectionMatrix();
   var tall=2*C.position.z*Math.tan(C.fov*Math.PI/360),u=tall/H;                       /* world units per pixel */
   cx=(b.left-a.left+b.width/2-W/2)*u;cy=-(b.top-a.top+b.height/2-H/2)*u;
-  var wide=getComputedStyle(stage).position==="absolute";tilt=wide?POSE.wide:POSE.tilt;px=(wide&&POSE.tall?b.height*POSE.tall:b.width*(wide&&POSE.wfit||POSE.fit))*u;lean.position.set(cx,cy,0);lean.scale.setScalar(px);half=px*.62;
+  var wide=getComputedStyle(stage).position==="absolute";tilt=wide?POSE.wide:POSE.tilt;px=(wide&&POSE.tall?b.height*POSE.tall:Math.min(b.width*(wide&&POSE.wfit||POSE.fit),wide?1e9:b.height*1.95))*u;lean.position.set(cx,cy,0);lean.scale.setScalar(px);half=px*.62;
 }
 var ease=function(x){x=x<0?0:x>1?1:x;return x*x*(3-2*x)},t=0,last=0,mx=0,on=true;
 function draw(){
