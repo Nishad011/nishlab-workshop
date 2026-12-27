@@ -10,7 +10,7 @@ var still=matchMedia("(prefers-reduced-motion:reduce)").matches,R;
 function flat(){
   var base="/scene/"+stage.dataset.model,v=document.createElement("video"),img=function(){v.remove();var i=new Image();i.alt="";i.src=base+".webp";i.className="flat";stage.appendChild(i)};
   if(still||!v.canPlayType('video/webm; codecs="vp9"')||/^((?!chrome|android).)*safari/i.test(navigator.userAgent))return img();
-  v.muted=v.loop=v.autoplay=v.playsInline=true;v.setAttribute("muted","");v.className="flat";v.onerror=img;v.src=base+".webm";stage.appendChild(v);
+  v.muted=v.loop=v.autoplay=v.playsInline=true;v.setAttribute("muted","");v.className="flat";v.onerror=img;v.src=base+".webm?2";stage.appendChild(v);
   var p=v.play();if(p)p.catch(function(){});
 }
 if(!window.THREE)return flat();
