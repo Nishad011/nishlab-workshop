@@ -181,17 +181,26 @@ function tick() {
   var began = Date.now(), ss = book_(), s = settings_(ss), ses = current_(s, began);
   refreshNextTab_(ss, ses);
   var sh = ss.getSheetByName(LIST), rows = sh.getDataRange().getDisplayValues(), due = dueNow_(s, ses, began);
+  var tight = due && tooTight_(rows, ses, due.k);
   for (var i = 1; i < rows.length; i++) {
     var x = rows[i]; if (x[COL.date] !== ses.date || x[COL.status] === 'Cancelled' || !x[COL.email]) continue;
     var reg = ist_(x[COL.at].slice(0, 10), x[COL.at].slice(11, 16)), kind = null;
     if (!x[COL.confirm]) { if (began - reg > 3 * MIN) kind = 'confirm'; }             // first attempt failed: retry
     else if (due && !x[COL[due.k]] && reg < due.due - EARLY) kind = due.k;             // registered after it was due: not needed
     if (!kind) continue;
+    if (kind !== 'confirm' && tight) { mark_(sh, x[COL.id], COL[kind], 'Skipped: daily email limit', i + 1); continue; }
     if (Date.now() - began > 4.5 * MIN) return;                                       // the rest go in the next run
     if (MailApp.getRemainingDailyQuota() < 1) { console.error('Daily email limit reached. Unsent: from ' + x[COL.id]); return; }
     try { send_(kind, { name: x[COL.name], email: x[COL.email] }, s, ses); mark_(sh, x[COL.id], COL[kind], stamp_(Date.now()), i + 1); }
     catch (err) { console.error(kind + ' failed for ' + x[COL.id] + ': ' + err); if (/invalid email/i.test(String(err))) mark_(sh, x[COL.id], COL[kind], 'Failed: invalid email', i + 1); }
   }
+}
+/** On workshop day: if today's email limit cannot cover this mail AND the later ones, skip this one so the 10-minute mail still goes. */
+function tooTight_(rows, ses, k) {
+  var later = { morning: 2, h3: 1 }[k]; if (!later) return false;
+  var all = rows.filter(function (x) { return x[COL.date] === ses.date && x[COL.status] !== 'Cancelled'; });
+  var need = all.filter(function (x) { return !x[COL[k]]; }).length + all.length * later;
+  return need > MailApp.getRemainingDailyQuota();
 }
 function mark_(sh, id, col, text, row) {
   if (!row || String(sh.getRange(row, 1).getValue()) !== id) {                        // list was sorted meanwhile: find it again
